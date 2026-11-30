@@ -11,14 +11,16 @@ $siteName = (string) setting('site_name');
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($meta['title']) ?></title>
 <meta name="description" content="<?= e($meta['description']) ?>">
-<link rel="canonical" href="<?= e($meta['canonical']) ?>">
+<?php if ($meta['canonical'] !== ''): ?><link rel="canonical" href="<?= e($meta['canonical']) ?>">
+<?php endif; ?>
 <?php if ($meta['noindex']): ?><meta name="robots" content="noindex, follow">
 <?php endif; ?>
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:type" content="<?= e($meta['type']) ?>">
 <meta property="og:title" content="<?= e($meta['title']) ?>">
 <meta property="og:description" content="<?= e($meta['description']) ?>">
-<meta property="og:url" content="<?= e($meta['canonical']) ?>">
+<?php if ($meta['canonical'] !== ''): ?><meta property="og:url" content="<?= e($meta['canonical']) ?>">
+<?php endif; ?>
 <meta property="og:image" content="<?= e($meta['image']) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#202124">
