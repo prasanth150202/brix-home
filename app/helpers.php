@@ -48,12 +48,22 @@ function url(string $path = '/'): string
     return base_url_path() . '/' . ltrim($path, '/');
 }
 
+/** The configured public URL. A value without a scheme ("example.com") gets https://. */
+function app_origin(): string
+{
+    $url = trim((string) config('app.url', ''));
+    if ($url !== '' && !preg_match('#^https?://#i', $url)) {
+        $url = 'https://' . ltrim($url, '/');
+    }
+    return rtrim($url, '/');
+}
+
 function absolute_url(string $path = '/'): string
 {
     if (preg_match('#^https?://#i', $path)) {
         return $path;
     }
-    return rtrim((string) config('app.url', ''), '/') . '/' . ltrim($path, '/');
+    return app_origin() . '/' . ltrim($path, '/');
 }
 
 /** URL for a file in public/, with a cache-busting version from its modification time. */
@@ -371,7 +381,7 @@ function abort(int $status = 404, string $message = ''): never
         render('admin/error', ['status' => $status, 'message' => $message, 'title' => 'Error'], 'admin/layout');
         exit;
     }
-    render('site/404', ['status' => $status, 'message' => $message, 'meta' => page_meta(['title' => 'Page not found', 'noindex' => true])]);
+    render('site/404', ['status' => $status, 'message' => $message, 'meta' => page_meta(['title' => 'Page not found', 'noindex' => true, 'canonical' => ''])]);
     exit;
 }
 
