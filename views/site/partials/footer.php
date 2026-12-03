@@ -44,6 +44,7 @@ $products = active_products();
         <?php endforeach; ?>
         <?php if (setting('demo_url')): ?><li><a href="<?= e(setting('demo_url')) ?>" target="_blank" rel="noopener">Book a demo</a></li><?php endif; ?>
         <?php if (setting('contact_email')): ?><li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a></li><?php endif; ?>
+        <li><a href="#" data-cookie-settings>Cookie settings</a></li>
       </ul>
     </div>
   </div>

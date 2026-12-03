@@ -35,8 +35,15 @@
 
     <section class="card">
       <div class="card-head"><h2>Code</h2></div>
-      <?= form_field('code', 'head_code', 'Code before </head>', setting('head_code'), ['rows' => 5, 'help' => 'Analytics, verification tags, pixels. Added to every public page.']) ?>
+      <?= form_field('code', 'head_code', 'Code before </head>', setting('head_code'), ['rows' => 5, 'help' => 'Always added to every public page, without asking visitors. Use it for site verification tags; put analytics and pixels under Marketing cookies.']) ?>
       <?= form_field('code', 'body_code', 'Code before </body>', setting('body_code'), ['rows' => 4]) ?>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Marketing cookies</h2></div>
+      <p class="field-help">Visitors see a cookie badge. Everything here loads only after they accept marketing cookies.</p>
+      <?= form_field('text', 'gtm_id', 'Google Tag Manager ID', setting('gtm_id'), ['error' => $errors['gtm_id'] ?? null, 'help' => 'For example GTM-ABC1234. Optional.']) ?>
+      <?= form_field('code', 'marketing_code', 'Marketing code', setting('marketing_code'), ['rows' => 5, 'help' => 'Analytics, Meta pixel and other ad tags. Added before &lt;/body&gt; once the visitor accepts.']) ?>
     </section>
   </div>
 

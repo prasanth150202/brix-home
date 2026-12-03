@@ -27,6 +27,7 @@ $siteName = (string) setting('site_name');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="<?= e(asset('assets/css/site.css')) ?>">
+<script src="<?= e(asset('assets/js/cookie-consent.js')) ?>"<?php if (setting('gtm_id')): ?> data-gtm="<?= e(setting('gtm_id')) ?>"<?php endif; ?> async></script>
 <?php if ($schema): ?><script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endif; ?>
 <?= setting('head_code') ?>
@@ -67,5 +68,8 @@ $siteName = (string) setting('site_name');
 <?php endif; ?>
 <script src="<?= e(asset('assets/js/site.js')) ?>" defer></script>
 <?= setting('body_code') ?>
+<?php if (trim((string) setting('marketing_code')) !== ''): // Added by cookie-consent.js only after the visitor accepts marketing cookies. ?>
+<template data-consent="marketing"><?= setting('marketing_code') ?></template>
+<?php endif; ?>
 </body>
 </html>

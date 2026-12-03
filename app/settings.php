@@ -30,6 +30,8 @@ function setting_defaults(): array
         'currency_symbol'  => '$',
         'head_code'        => '',
         'body_code'        => '',
+        'gtm_id'           => '',   // Google Tag Manager container, loaded only after marketing cookie consent
+        'marketing_code'   => '',   // pixels and tags, added only after marketing cookie consent
 
         // Hero and chat
         'hero_eyebrow'       => 'Ask BRIX AI',

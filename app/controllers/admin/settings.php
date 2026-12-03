@@ -196,6 +196,7 @@ const SITE_SETTING_KEYS = [
     'site_name', 'site_tagline', 'site_logo', 'site_mark', 'site_favicon', 'contact_email', 'install_url', 'demo_url',
     'social_x', 'social_linkedin', 'social_instagram', 'social_youtube', 'footer_text',
     'seo_title', 'seo_description', 'og_image', 'currency_symbol', 'head_code', 'body_code',
+    'gtm_id', 'marketing_code',
 ];
 
 function admin_settings(): void
@@ -216,6 +217,10 @@ function admin_settings(): void
         }
         if ($values['contact_email'] !== '' && !filter_var($values['contact_email'], FILTER_VALIDATE_EMAIL)) {
             $errors['contact_email'] = 'That email address is not valid.';
+        }
+        $values['gtm_id'] = strtoupper($values['gtm_id']);
+        if ($values['gtm_id'] !== '' && !preg_match('/^GTM-[A-Z0-9]{4,12}$/', $values['gtm_id'])) {
+            $errors['gtm_id'] = 'Use the container ID, like GTM-ABC1234.';
         }
         if ($values['site_name'] === '') {
             $errors['site_name'] = 'The site needs a name.';
