@@ -19,6 +19,7 @@ route('GET', '/blog/{slug}', 'site_post');
 route('GET', '/sitemap.xml', 'site_sitemap');
 route('GET', '/robots.txt', 'site_robots');
 route('GET', '/privacy-policy', 'site_privacy_policy');
+route('GET', '/terms-and-conditions', 'site_terms');
 route('POST', '/api/chat', 'api_chat');
 route('POST', '/api/track', 'api_track');
 

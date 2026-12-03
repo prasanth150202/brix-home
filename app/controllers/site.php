@@ -71,6 +71,16 @@ function site_privacy_policy(): void
     ]);
 }
 
+function site_terms(): void
+{
+    render('site/terms-and-conditions', [
+        'meta' => page_meta([
+            'title'       => 'Terms and Conditions',
+            'description' => 'The terms for using the BRIX website, BRIX AI, the BRIX Partner Program and our Shopify apps Brix Convert, Brix Try On and Brix Connect.',
+        ]),
+    ]);
+}
+
 function site_blog(): void
 {
     blog_listing([], ['heading' => 'The BRIX blog', 'intro' => 'Practical guides and real case studies on growing a Shopify store.']);
@@ -168,7 +178,7 @@ function site_post(string $slug): void
 function site_sitemap(): void
 {
     header('Content-Type: application/xml; charset=utf-8');
-    $urls = [['loc' => absolute_url('/'), 'lastmod' => null], ['loc' => absolute_url('/blog'), 'lastmod' => null], ['loc' => absolute_url('/privacy-policy'), 'lastmod' => '2026-11-21'], ['loc' => absolute_url('/brix-scale/'), 'lastmod' => null]];
+    $urls = [['loc' => absolute_url('/'), 'lastmod' => null], ['loc' => absolute_url('/blog'), 'lastmod' => null], ['loc' => absolute_url('/privacy-policy'), 'lastmod' => '2026-11-21'], ['loc' => absolute_url('/terms-and-conditions'), 'lastmod' => '2026-12-03'],['loc' => absolute_url('/brix-scale/'), 'lastmod' => null]];
     foreach (db_all("SELECT slug, updated_at, published_at FROM pages WHERE status = 'published' AND noindex = 0") as $p) {
         $urls[] = ['loc' => absolute_url('/' . $p['slug']), 'lastmod' => $p['updated_at'] ?: $p['published_at']];
     }
