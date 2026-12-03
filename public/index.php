@@ -25,8 +25,12 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+header('X-Frame-Options: SAMEORIGIN');
+// No includeSubDomains: other thebrix.io subdomains are managed separately.
+if (str_starts_with(app_origin(), 'https://')) {
+    header('Strict-Transport-Security: max-age=31536000');
+}
 if (str_starts_with(request_path(), '/admin')) {
-    header('X-Frame-Options: SAMEORIGIN');
     header('Cache-Control: no-store');
 }
 

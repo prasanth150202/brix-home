@@ -27,6 +27,7 @@ require BASE_PATH . '/app/settings.php';
 require BASE_PATH . '/app/upgrade.php';
 require BASE_PATH . '/app/auth.php';
 require BASE_PATH . '/app/router.php';
+require BASE_PATH . '/app/redirects.php';
 require BASE_PATH . '/app/icons.php';
 require BASE_PATH . '/app/content.php';
 require BASE_PATH . '/app/media.php';

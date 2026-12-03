@@ -42,6 +42,8 @@ $products = active_products();
         <?php foreach (nav_pages('footer') as $footerPage): ?>
           <li><a href="<?= e(page_url($footerPage)) ?>"><?= e($footerPage['title']) ?></a></li>
         <?php endforeach; ?>
+        <li><a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a></li>
+        <li><a href="<?= e(url('/terms-and-conditions')) ?>">Terms and Conditions</a></li>
         <?php if (setting('demo_url')): ?><li><a href="<?= e(setting('demo_url')) ?>" target="_blank" rel="noopener">Book a demo</a></li><?php endif; ?>
         <?php if (setting('contact_email')): ?><li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a></li><?php endif; ?>
         <li><a href="#" data-cookie-settings>Cookie settings</a></li>
@@ -50,6 +52,10 @@ $products = active_products();
   </div>
   <div class="container footer-bottom">
     <p class="footer-copy">&copy; <?= date('Y') ?> <img src="<?= e(url('assets/img/digifyce-mark.png')) ?>" alt="" width="225" height="258" loading="lazy"> DIGIFYCE GLOBAL (OPC) PRIVATE LIMITED. All rights reserved.</p>
+    <nav class="footer-legal" aria-label="Policies">
+      <a href="<?= e(url('/privacy-policy')) ?>">Privacy Policy</a>
+      <a href="<?= e(url('/terms-and-conditions')) ?>">Terms and Conditions</a>
+    </nav>
     <?php if ($socials): ?>
     <div class="socials">
       <?php foreach ($socials as $iconName => $link): ?>

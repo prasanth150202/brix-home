@@ -8,10 +8,22 @@ function site_home(): void
         'isHome'       => true,
         'meta'         => page_meta(['schema' => [
             '@context' => 'https://schema.org',
-            '@type'    => 'Organization',
-            'name'     => $siteName,
-            'url'      => absolute_url('/'),
-            'logo'     => absolute_url((string) setting('site_mark')),
+            '@graph'   => [
+                [
+                    '@type' => 'Organization',
+                    '@id'   => absolute_url('/') . '#organization',
+                    'name'  => $siteName,
+                    'url'   => absolute_url('/'),
+                    'logo'  => absolute_url((string) setting('site_mark')),
+                ],
+                [
+                    '@type'     => 'WebSite',
+                    '@id'       => absolute_url('/') . '#website',
+                    'name'      => $siteName,
+                    'url'       => absolute_url('/'),
+                    'publisher' => ['@id' => absolute_url('/') . '#organization'],
+                ],
+            ],
         ]]),
         'products'     => active_products(),
         'apps'         => setting_on('home_apps_enabled') ? home_apps() : [],
@@ -34,6 +46,7 @@ function site_page(string $path): void
         $page = db_one('SELECT * FROM pages WHERE slug = ?', [$slug]);
     }
     if (!$page) {
+        redirect_moved($path);
         abort(404);
     }
 
@@ -44,6 +57,26 @@ function site_page(string $path): void
             'description' => $page['meta_description'] ?: str_limit(plain_text($page['content']), 160),
             'image'       => $page['og_image'] ?: null,
             'noindex'     => (bool) $page['noindex'] || $page['status'] !== 'published',
+        ]),
+    ]);
+}
+
+function site_privacy_policy(): void
+{
+    render('site/privacy-policy', [
+        'meta' => page_meta([
+            'title'       => 'Privacy Policy',
+            'description' => 'How BRIX collects, uses, shares and protects personal information on our website, in our Partner Program and in our Shopify apps.',
+        ]),
+    ]);
+}
+
+function site_terms(): void
+{
+    render('site/terms-and-conditions', [
+        'meta' => page_meta([
+            'title'       => 'Terms and Conditions',
+            'description' => 'The terms for using the BRIX website, BRIX AI, the BRIX Partner Program and our Shopify apps Brix Convert, Brix Try On and Brix Connect.',
         ]),
     ]);
 }
@@ -88,7 +121,7 @@ function blog_listing(array $filter, array $context): void
         'meta'       => page_meta([
             'title'       => $context['heading'] . ($pager['page'] > 1 ? ' (page ' . $pager['page'] . ')' : ''),
             'description' => $context['intro'],
-            'noindex'     => $search !== '',
+            'noindex'     => $search !== '' || isset($context['tag']),
         ]),
     ]);
 }
@@ -100,6 +133,7 @@ function site_post(string $slug): void
         $post = db_one('SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM posts p LEFT JOIN categories c ON c.id = p.category_id WHERE p.slug = ?', [$slug]);
     }
     if (!$post) {
+        redirect_moved('blog/' . $slug);
         abort(404);
     }
     if ($post['status'] === 'published') {
@@ -107,6 +141,9 @@ function site_post(string $slug): void
     }
 
     $image = $post['og_image'] ?: $post['featured_image'];
+    // A byline that is just the brand name is the organisation, not a person.
+    $author = trim((string) $post['author_name']);
+    $isBrand = $author === '' || in_array(mb_strtolower($author), ['brix', 'brix team', mb_strtolower((string) setting('site_name'))], true);
     render('site/post', [
         'post'    => $post,
         'tags'    => post_tags((int) $post['id']),
@@ -125,8 +162,13 @@ function site_post(string $slug): void
                 'description'   => $post['excerpt'],
                 'datePublished' => date('c', strtotime((string) $post['published_at'])),
                 'dateModified'  => date('c', strtotime((string) ($post['updated_at'] ?: $post['published_at']))),
-                'author'        => ['@type' => 'Person', 'name' => $post['author_name'] ?: setting('site_name')],
-                'image'         => $image ? absolute_url($image) : null,
+                'author'        => ['@type' => $isBrand ? 'Organization' : 'Person', 'name' => $author !== '' ? $author : setting('site_name')],
+                'publisher'     => [
+                    '@type' => 'Organization',
+                    'name'  => setting('site_name'),
+                    'logo'  => ['@type' => 'ImageObject', 'url' => absolute_url((string) setting('site_mark'))],
+                ],
+                'image'         => absolute_url($image ?: (string) setting('og_image')),
                 'mainEntityOfPage' => absolute_url('/blog/' . $post['slug']),
             ],
         ]),
@@ -136,7 +178,7 @@ function site_post(string $slug): void
 function site_sitemap(): void
 {
     header('Content-Type: application/xml; charset=utf-8');
-    $urls = [['loc' => absolute_url('/'), 'lastmod' => null], ['loc' => absolute_url('/blog'), 'lastmod' => null]];
+    $urls = [['loc' => absolute_url('/'), 'lastmod' => null], ['loc' => absolute_url('/blog'), 'lastmod' => null], ['loc' => absolute_url('/privacy-policy'), 'lastmod' => '2026-11-21'], ['loc' => absolute_url('/terms-and-conditions'), 'lastmod' => '2026-12-03'],['loc' => absolute_url('/brix-scale/'), 'lastmod' => null]];
     foreach (db_all("SELECT slug, updated_at, published_at FROM pages WHERE status = 'published' AND noindex = 0") as $p) {
         $urls[] = ['loc' => absolute_url('/' . $p['slug']), 'lastmod' => $p['updated_at'] ?: $p['published_at']];
     }
