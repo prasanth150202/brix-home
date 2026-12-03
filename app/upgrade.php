@@ -9,7 +9,7 @@ declare(strict_types=1);
  * content_revision setting) on the first request after a deploy, and it only
  * replaces text that still matches the old default, so admin edits are kept.
  */
-const CONTENT_REVISION = 2;
+const CONTENT_REVISION = 3;
 
 /** Runs any pending revisions in order. Returns true when settings may have changed. */
 function content_upgrade(array $stored): bool
@@ -80,7 +80,7 @@ function content_revision_1(array $stored): void
 
     // Each app gets its own App Store link and feature list, unless one is already set.
     $apps = [
-        'brix-try-on'  => ['install_url' => 'https://apps.shopify.com/fitsnap?st_source=autocomplete&surface_detail=autocomplete_apps', 'features' => "AI virtual try-on on product pages\nOn-model photos without a photoshoot\nEvery try-on captures a lead"],
+        'brix-try-on'  => ['install_url' => 'https://apps.shopify.com/brix-tryon', 'features' => "AI virtual try-on on product pages\nOn-model photos without a photoshoot\nEvery try-on captures a lead"],
         'brix-convert' => ['install_url' => null, 'features' => "AI cart upsells and Frequently Bought Together\nBundles, quantity packs and a rewards bar\nCOD button and coupon slider"],
         'brix-connect' => ['install_url' => 'https://apps.shopify.com/push-nova?st_source=autocomplete&surface_detail=autocomplete_apps', 'features' => "One-click web push opt-in\nAbandoned cart and checkout reminders\nSegments by behaviour, device and location"],
     ];
@@ -143,4 +143,17 @@ function content_revision_2(array $stored): void
     // FAQs added by revision 1 before the reorder, with Try On named first.
     db_exec('UPDATE faqs SET answer = ? WHERE question = ? AND answer LIKE ?', [BRIX_FAQ_START, 'Which BRIX app should I start with?', 'Start where your store loses the most sales. If shoppers hesitate%']);
     db_exec('UPDATE faqs SET answer = ? WHERE question = ? AND answer LIKE ?', [BRIX_FAQ_TOGETHER, 'Can I use all three BRIX apps together?', '%Try On before the shopper buys, Convert while they shop%']);
+}
+
+/** Revision 3: the Try On listing moved, and seven blog copies now live on convert.thebrix.io. */
+function content_revision_3(array $stored): void
+{
+    // apps.shopify.com/fitsnap returns 404; the listing is now brix-tryon. Only that old link is replaced.
+    db_exec('UPDATE products SET install_url = ? WHERE install_url LIKE ?', ['https://apps.shopify.com/brix-tryon', '%apps.shopify.com/fitsnap%']);
+
+    // Unpublish the merged copies so they leave the blog list and the sitemap; redirect_moved()
+    // then sends them to convert.thebrix.io. Republishing one in the admin brings it back here.
+    $slugs = array_map(static fn (string $path): string => substr($path, strlen('blog/')), array_keys(MERGED_POSTS));
+    $marks = implode(', ', array_fill(0, count($slugs), '?'));
+    db_exec("UPDATE posts SET status = 'draft' WHERE status = 'published' AND slug IN ($marks)", $slugs);
 }

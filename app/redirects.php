@@ -40,14 +40,29 @@ const MOVED_URLS = [
     'blog-shopify-apps-increase-aov.html' => 'https://convert.thebrix.io/blog/shopify-apps-increase-aov',
     'case-study-complete-look-recommendations.html' => 'https://convert.thebrix.io/case-study/complete-look-recommendations',
     'case-study-rewards-progress-bar.html' => 'https://convert.thebrix.io/case-study/rewards-progress-bar',
-    'case-study-aov-without-ad-spend.html' => '/blog/case-study-aov-without-ad-spend',
-    'blog/blog-reasons-shopify-brands-struggle-aov' => '/blog/reasons-shopify-brands-struggle-aov',
+    'case-study-aov-without-ad-spend.html' => 'https://convert.thebrix.io/case-study/aov-without-ad-spend',
+    'blog/blog-reasons-shopify-brands-struggle-aov' => 'https://convert.thebrix.io/blog/reasons-shopify-brands-struggle-aov',
+];
+
+/*
+ * Blog posts merged into their convert.thebrix.io copies (merge map M2 to M8, December 2026).
+ * Content revision 3 unpublishes them here, so these redirects then apply.
+ */
+const MERGED_POSTS = [
+    'blog/cart-upsell-examples' => 'https://convert.thebrix.io/blog/cart-upsell-examples',
+    'blog/shopify-apps-increase-aov' => 'https://convert.thebrix.io/blog/shopify-apps-increase-aov',
+    'blog/reasons-shopify-brands-struggle-aov' => 'https://convert.thebrix.io/blog/reasons-shopify-brands-struggle-aov',
+    'blog/case-study-fmcg-aov-without-ad-spend' => 'https://convert.thebrix.io/case-study/fmcg-aov-without-ad-spend',
+    'blog/case-study-rewards-progress-bar' => 'https://convert.thebrix.io/case-study/rewards-progress-bar',
+    'blog/case-study-complete-look-recommendations' => 'https://convert.thebrix.io/case-study/complete-look-recommendations',
+    'blog/case-study-aov-without-ad-spend' => 'https://convert.thebrix.io/case-study/aov-without-ad-spend',
 ];
 
 /** Sends a 301 if the path has moved; otherwise returns. */
 function redirect_moved(string $path): void
 {
-    $target = MOVED_URLS[trim($path, '/')] ?? null;
+    $path = trim($path, '/');
+    $target = MOVED_URLS[$path] ?? MERGED_POSTS[$path] ?? null;
     if ($target === null) {
         return;
     }
