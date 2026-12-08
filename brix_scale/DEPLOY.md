@@ -27,7 +27,7 @@ Files are versioned (`v2.css?v=20261121-2`, `script.js?v=20261121-2`), so browse
    "Earn 30% recurring revenue from the Shopify clients you already manage."
 2. The founder photo (Ragavendra Kumar) shows in the "Who you'll talk to" section.
 3. Tap "Apply to become a partner". Step 1 asks for the agency website and the number of stores.
-4. Browser console shows no errors. GTM `GTM-KKM9SQTC` loads.
+4. Browser console shows no errors. GTM `GTM-M27VLZJ4` loads.
 
 ## What changed (for reference)
 - New page content and layout. `v2.css` loads after the existing `styles.css`.
