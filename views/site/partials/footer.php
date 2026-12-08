@@ -21,7 +21,7 @@ $products = active_products();
           <?php if ($product['learn_more_url']): ?>
             <li><a href="<?= e(url($product['learn_more_url'])) ?>"><?= e($product['name']) ?></a></li>
           <?php else: // Each BRIX product goes to its own Shopify App Store listing. ?>
-            <li><a href="<?= e(product_install_url($product)) ?>" target="_blank" rel="noopener" data-track="footer" data-product="<?= (int) $product['id'] ?>"><?= e($product['name']) ?></a></li>
+            <li><a href="<?= e(product_install_url($product)) ?>" target="_blank" rel="noopener" data-track="footer" data-product="<?= (int) $product['id'] ?>" data-app="<?= e($product['slug']) ?>"><?= e($product['name']) ?></a></li>
           <?php endif; ?>
         <?php endforeach; ?>
       </ul>

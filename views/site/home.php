@@ -110,7 +110,7 @@ $stepVisual = static function (int $index) use ($mark, $spark): string {
         <p><?= e($product['tagline']) ?></p>
         <div class="product-actions">
           <button type="button" class="link-btn link-ai" data-ask="<?= e('What does ' . $product['name'] . ' do, and how would it help my store?') ?>"><?= icon('sparkles', 'icon icon-xs') ?>Ask BRIX AI</button>
-          <a class="link-btn" href="<?= e(product_install_url($product)) ?>" target="_blank" rel="noopener" data-track="hero" data-product="<?= (int) $product['id'] ?>">Install<?= icon('arrow-up-right', 'icon icon-xs') ?></a>
+          <a class="link-btn" href="<?= e(product_install_url($product)) ?>" target="_blank" rel="noopener" data-track="hero" data-product="<?= (int) $product['id'] ?>" data-app="<?= e($product['slug']) ?>">Install<?= icon('arrow-up-right', 'icon icon-xs') ?></a>
         </div>
       </article>
       <?php endforeach; ?>
@@ -178,7 +178,7 @@ $stepVisual = static function (int $index) use ($mark, $spark): string {
       </ul>
       <?php endif; ?>
       <div class="app-actions reveal">
-        <a class="btn btn-primary" href="<?= e(product_install_url($item)) ?>" target="_blank" rel="noopener" data-track="apps" data-product="<?= (int) $item['id'] ?>" data-magnetic>Install <?= e($item['name']) ?><?= icon('arrow-up-right', 'icon icon-sm icon-arrow') ?></a>
+        <a class="btn btn-primary" href="<?= e(product_install_url($item)) ?>" target="_blank" rel="noopener" data-track="apps" data-product="<?= (int) $item['id'] ?>" data-app="<?= e($item['slug']) ?>" data-magnetic>Install <?= e($item['name']) ?><?= icon('arrow-up-right', 'icon icon-sm icon-arrow') ?></a>
         <button type="button" class="btn btn-ghost" data-ask="<?= e('What does ' . $item['name'] . ' do, and how would it help my store?') ?>"><?= icon('sparkles', 'icon icon-sm') ?>Ask BRIX AI</button>
       </div>
     </div>
@@ -497,7 +497,7 @@ $duration = max(36, count($testimonials) * $repeat * 9);
       <?php if ($ctaApps): ?>
       <div class="cta-apps">
         <?php foreach ($ctaApps as $app): ?>
-          <a class="cta-app" href="<?= e(product_install_url($app['item'])) ?>" target="_blank" rel="noopener" data-track="cta" data-product="<?= (int) $app['item']['id'] ?>">
+          <a class="cta-app" href="<?= e(product_install_url($app['item'])) ?>" target="_blank" rel="noopener" data-track="cta" data-product="<?= (int) $app['item']['id'] ?>" data-app="<?= e($app['item']['slug']) ?>">
             <?= $logo($app['item']) ?>
             <span><strong><?= e($app['item']['name']) ?></strong><?php if (!empty($app['stage'])): ?><small><?= e($app['stage']) ?></small><?php endif; ?></span>
             <?= icon('arrow-up-right', 'icon icon-sm icon-arrow') ?>

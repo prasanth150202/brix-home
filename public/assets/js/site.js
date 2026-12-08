@@ -346,6 +346,14 @@
 
   // ---------- Install-click tracking ----------
   function track(link) {
+    // For GTM/GA4: one event, with the app and the button location as parameters.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'brix_install_click',
+      app: link.getAttribute('data-app') || 'general',
+      source: link.getAttribute('data-track') || '',
+      link_url: link.href || ''
+    });
     if (!cfg.trackUrl) return;
     var body = JSON.stringify({
       source: link.getAttribute('data-track'),
@@ -674,6 +682,7 @@
     var install = $('[data-track]', card);
     install.href = p.install_url;
     install.setAttribute('data-product', p.id);
+    install.setAttribute('data-app', p.slug);
     install.setAttribute('data-conversation', state.conversation || '');
     return card;
   }
