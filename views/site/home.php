@@ -420,6 +420,11 @@ $duration = max(36, count($testimonials) * $repeat * 9);
           <?php partial('site/partials/post-card', ['post' => $post, 'index' => $i]); ?>
         <?php endforeach; ?>
       </div>
+      <p class="reveal" style="margin-top: 2rem">Start here:
+        <a href="<?= e(url('/blog/increase-average-order-value-shopify')) ?>" style="text-decoration: underline">how to increase average order value on Shopify</a>
+        and our
+        <a href="https://convert.thebrix.io/blog/what-is-cart-upsell-and-how-does-it-work-on-shopify" style="text-decoration: underline">guide to Shopify cart upsells and cross-sells</a>.
+      </p>
     </div>
   </section>
   <?php endif; ?>
