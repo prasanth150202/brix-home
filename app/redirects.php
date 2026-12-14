@@ -42,6 +42,15 @@ const MOVED_URLS = [
     'case-study-rewards-progress-bar.html' => 'https://convert.thebrix.io/case-study/rewards-progress-bar',
     'case-study-aov-without-ad-spend.html' => 'https://convert.thebrix.io/case-study/aov-without-ad-spend',
     'blog/blog-reasons-shopify-brands-struggle-aov' => 'https://convert.thebrix.io/blog/reasons-shopify-brands-struggle-aov',
+    'blog/why-won-t-more-traffic-fix-a-low-aov-shopify-store' => 'https://convert.thebrix.io/blog/why-won-t-more-traffic-fix-a-low-aov-shopify-store',
+    'case-study/fmcg-aov-without-ad-spend' => 'https://convert.thebrix.io/case-study/fmcg-aov-without-ad-spend',
+    'aov-calculator' => 'https://convert.thebrix.io/aov-calculator',
+    'digital' => 'https://convert.thebrix.io/digital/',
+    'author/about' => '/about',
+    'blog.html' => '/blog',
+    'terms.html' => '/terms-and-conditions',
+    'case-studies.html' => 'https://convert.thebrix.io/case-studies',
+    'blog-increase-average-order-value-shopify.html' => '/blog/increase-average-order-value-shopify',
 ];
 
 /*
@@ -62,7 +71,12 @@ const MERGED_POSTS = [
 function redirect_moved(string $path): void
 {
     $path = trim($path, '/');
-    $target = MOVED_URLS[$path] ?? MERGED_POSTS[$path] ?? null;
+    // A link once written as "thebrix.io/..." (without https://) was read as a relative
+    // address, e.g. blog/thebrix.io/blog/x. Keep only what follows the domain.
+    $clean = preg_replace('#^(?:.*/)?thebrix\.io(?:/|$)#', '', $path);
+    $target = MOVED_URLS[$clean] ?? MERGED_POSTS[$clean]
+        // ltrim stops "//other.site" becoming an off-site redirect.
+        ?? ($clean !== $path ? '/' . ltrim($clean, '/\\') : null);
     if ($target === null) {
         return;
     }
