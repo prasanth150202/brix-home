@@ -1,0 +1,19 @@
+# BRIX
+
+> BRIX makes three Shopify apps: BRIX Convert for cart upsells, bundles and cash on delivery, BRIX Try On for AI virtual try-on, and BRIX Connect for web push notifications.
+
+## Apps
+- [BRIX Convert](https://convert.thebrix.io/): cart upsells, cross-sells, Frequently Bought Together, bundles, rewards bar, coupon slider and COD checkout. [Shopify App Store](https://apps.shopify.com/thebrix-io)
+- [BRIX Try On](https://tryon.thebrix.io/): shoppers upload a photo and see the garment on themselves on the product page. [Shopify App Store](https://apps.shopify.com/brix-tryon)
+- [BRIX Connect](https://connect.thebrix.io/): web push campaigns that bring shoppers back.
+
+## Guides
+- [How to increase average order value on Shopify](https://thebrix.io/blog/increase-average-order-value-shopify)
+- [Do cart upsells hurt conversion rate?](https://thebrix.io/blog/do-cart-upsells-hurt-conversion-rate)
+- [Discount break-even math](https://thebrix.io/blog/discount-break-even-math)
+- [Upsell take rate formula](https://thebrix.io/blog/upsell-take-rate-formula)
+- [How to measure Frequently Bought Together results](https://thebrix.io/blog/measure-frequently-bought-together-results)
+
+## About
+- [About BRIX](https://thebrix.io/about)
+- [Blog](https://thebrix.io/blog)
