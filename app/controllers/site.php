@@ -15,11 +15,23 @@ function site_home(): void
                     'name'  => $siteName,
                     'url'   => absolute_url('/'),
                     'logo'  => absolute_url((string) setting('site_mark')),
+                    // Ties the name people search for to the apps and profiles that are ours.
+                    'alternateName' => ['thebrix', 'thebrix.io', 'BRIX Apps'],
+                    'description'   => 'BRIX builds Shopify apps that help stores sell more, including BRIX Convert, BRIX Try On and BRIX Connect.',
+                    'sameAs'        => [
+                        'https://apps.shopify.com/thebrix-io',
+                        'https://apps.shopify.com/brix-tryon',
+                        'https://apps.shopify.com/push-nova',
+                        'https://www.linkedin.com/company/brix-convert/',
+                        'https://x.com/app_thebrix',
+                        'https://www.instagram.com/thebrix.io/',
+                    ],
                 ],
                 [
                     '@type'     => 'WebSite',
                     '@id'       => absolute_url('/') . '#website',
                     'name'      => $siteName,
+                    'alternateName' => ['thebrix', 'thebrix.io'],
                     'url'       => absolute_url('/'),
                     'publisher' => ['@id' => absolute_url('/') . '#organization'],
                 ],
@@ -57,6 +69,14 @@ function site_page(string $path): void
             'description' => $page['meta_description'] ?: str_limit(plain_text($page['content']), 160),
             'image'       => $page['og_image'] ?: null,
             'noindex'     => (bool) $page['noindex'] || $page['status'] !== 'published',
+            'schema'      => $slug !== 'about' ? null : [
+                '@context' => 'https://schema.org',
+                '@type'    => 'AboutPage',
+                '@id'      => absolute_url('/about') . '#webpage',
+                'url'      => absolute_url('/about'),
+                'name'     => $page['title'],
+                'about'    => ['@id' => absolute_url('/') . '#organization'],
+            ],
         ]),
     ]);
 }
