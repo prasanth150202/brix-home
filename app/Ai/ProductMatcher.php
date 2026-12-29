@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace App\Ai;
 
 /**
- * Decides which product card, if any, goes under an answer. Answers are
- * informative first: a card shows only for the tool app, when the merchant
- * needs a tool, or for an app the merchant asked about by name.
+ * Matches apps to questions. With an AI provider, the model picks which app
+ * card goes under an answer; demo mode uses a named app, or the tool app.
  */
 final class ProductMatcher
 {

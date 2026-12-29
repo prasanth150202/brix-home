@@ -94,6 +94,11 @@ function setting_defaults(): array
             'retention => brix connect repeat customers web push',
             'skincare => skincare beauty',
             'fashion => fashion apparel complete the look',
+            'install => setup onboarding app embed theme editor',
+            'not showing => app embed theme editor live theme',
+            'price => plans pricing cost per month',
+            'cost => plans pricing per month',
+            'otp => cash on delivery verification',
         ]),
 
         // BRIX Scale landing page (public/brix-scale/) only: in-page Calendly booking.
