@@ -111,10 +111,9 @@ final class ChatService
         $product = null;
         $sources = [];
         if (!$isOffTopic) {
-            // Only the tool app, or an app the merchant asked about by name, gets a card.
+            // A card only for an app that is in the live catalog.
             $slug = $marker['app'] ?? null;
-            $named = ProductMatcher::named($question, $products);
-            if ($slug !== null && ($slug === ProductMatcher::TOOL_SLUG || $slug === ($named['slug'] ?? null))) {
+            if ($slug !== null && in_array($slug, array_column($products, 'slug'), true)) {
                 $product = find_product_by_slug($slug);
             }
             $sources = $this->sources($passages, $marker['sources'] ?? null);

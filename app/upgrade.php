@@ -9,7 +9,7 @@ declare(strict_types=1);
  * content_revision setting) on the first request after a deploy, and it only
  * replaces text that still matches the old default, so admin edits are kept.
  */
-const CONTENT_REVISION = 3;
+const CONTENT_REVISION = 4;
 
 /** Runs any pending revisions in order. Returns true when settings may have changed. */
 function content_upgrade(array $stored): bool
@@ -156,4 +156,20 @@ function content_revision_3(array $stored): void
     $slugs = array_map(static fn (string $path): string => substr($path, strlen('blog/')), array_keys(MERGED_POSTS));
     $marks = implode(', ', array_fill(0, count($slugs), '?'));
     db_exec("UPDATE posts SET status = 'draft' WHERE status = 'published' AND slug IN ($marks)", $slugs);
+}
+
+/** Revision 4: setup and support questions as chips inside the chat. */
+function content_revision_4(array $stored): void
+{
+    $suggestions = [
+        ['How do I install BRIX?', 'How do I install a BRIX app and turn on the app embed?'],
+        ['BRIX is not showing', 'I installed BRIX but nothing shows on my store. What should I check?'],
+        ['What does each app cost?', 'What do the BRIX apps cost and which plan should I choose?'],
+        ['COD button not showing', 'The Cash on Delivery button is not showing on my store. How do I fix it?'],
+    ];
+    foreach ($suggestions as $i => [$label, $prompt]) {
+        if (!db_val('SELECT id FROM suggestions WHERE label = ?', [$label])) {
+            db_insert('suggestions', ['label' => $label, 'prompt' => $prompt, 'placement' => 'chat', 'sort_order' => 20 + $i, 'is_active' => 1, 'created_at' => now()]);
+        }
+    }
 }
