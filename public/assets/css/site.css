@@ -749,6 +749,8 @@ p { margin: 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
 /* Blog tables: full width and centred. Narrow screens keep the sideways scroll above. */
 @media (min-width: 640px) { .prose table { display: table; } }
+/* Phones: the rows of a narrow table stretch to the full width; wide tables still scroll. */
+@media (max-width: 639px) { .prose table > tbody:only-child { display: table; width: 100%; border-collapse: collapse; } }
 .prose th, .prose td { border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent); padding: 10px 12px; text-align: center; vertical-align: middle; }
 .prose th { color: var(--fg); background: var(--surface); }
 .prose iframe { max-width: 100%; border-radius: var(--radius); }
