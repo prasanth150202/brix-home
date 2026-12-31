@@ -77,3 +77,10 @@ $askQuestion = 'I just read "' . $post['title'] . '". How do I apply this to my 
     </div>
   </div>
 </article>
+
+<aside class="aov-card" id="aovCard" aria-label="Free AOV calculator" hidden>
+  <button type="button" class="aov-card-close" aria-label="Close">&times;</button>
+  <p class="aov-card-title">How much more could each order be worth?</p>
+  <p class="aov-card-text">Check your average order value and see your revenue opportunity.</p>
+  <a class="btn btn-primary" href="https://bundles.thebrix.io/calculator/?utm_source=thebrix&amp;utm_medium=blog_card&amp;utm_campaign=aov_calculator" target="_blank" rel="noopener">Try the free AOV calculator</a>
+</aside>

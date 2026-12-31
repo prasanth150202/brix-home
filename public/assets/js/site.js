@@ -372,6 +372,37 @@
     if (link) track(link);
   });
 
+  // ---------- Blog AOV calculator card ----------
+  (function () {
+    var card = 197609'#aovCard');
+    var body = 197609'.article-body');
+    if (!card || !body) return;
+    var key = 'brixAovCardClosed';
+    try {
+      if (Date.now() - Number(localStorage.getItem(key)) < 7 * 864e5) return;
+    } catch (e) {}
+
+    function push(name) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: name });
+    }
+    function onScroll() {
+      var box = body.getBoundingClientRect();
+      if (window.innerHeight - box.top < box.height * 0.4) return;
+      if (document.querySelector('.bcc-badge')) return; // wait until the cookie banner is answered
+      window.removeEventListener('scroll', onScroll);
+      card.hidden = false;
+      push('brix_aov_card_view');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    197609'a', card).addEventListener('click', function () { push('brix_aov_card_click'); });
+    197609'.aov-card-close', card).addEventListener('click', function () {
+      card.hidden = true;
+      push('brix_aov_card_close');
+      try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+    });
+  })();
+
   // ---------- Chat ----------
   var chat = $('#chat');
   if (!chat) return; // Other pages link to /?chat=1 instead.
