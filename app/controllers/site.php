@@ -156,6 +156,13 @@ function site_post(string $slug): void
         redirect_moved('blog/' . $slug);
         abort(404);
     }
+    // One address per post: /blog/name/ moves to /blog/name.
+    $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+    $path = (string) parse_url($uri, PHP_URL_PATH);
+    if (str_ends_with($path, '/')) {
+        $query = (string) parse_url($uri, PHP_URL_QUERY);
+        redirect('/blog/' . $post['slug'] . ($query !== '' ? '?' . $query : ''), 301);
+    }
     if ($post['status'] === 'published') {
         db_exec('UPDATE posts SET views = views + 1 WHERE id = ?', [$post['id']]);
     }
@@ -164,6 +171,16 @@ function site_post(string $slug): void
     // A byline that is just the brand name is the organisation, not a person.
     $author = trim((string) $post['author_name']);
     $isBrand = $author === '' || in_array(mb_strtolower($author), ['brix', 'brix team', mb_strtolower((string) setting('site_name'))], true);
+    $faq = article_faq((string) $post['content']);
+    $crumbs = [['name' => 'Home', 'url' => '/'], ['name' => 'Blog', 'url' => '/blog']];
+    if ($post['category_name']) {
+        $crumbs[] = ['name' => $post['category_name'], 'url' => '/blog/category/' . $post['category_slug']];
+    }
+    $crumbs[] = ['name' => $post['title'], 'url' => '/blog/' . $post['slug']];
+    $items = [];
+    foreach ($crumbs as $i => $crumb) {
+        $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $crumb['name'], 'item' => absolute_url($crumb['url'])];
+    }
     render('site/post', [
         'post'    => $post,
         'tags'    => post_tags((int) $post['id']),
@@ -175,8 +192,7 @@ function site_post(string $slug): void
             'canonical'   => $post['canonical_url'] ?: null,
             'noindex'     => (bool) $post['noindex'] || $post['status'] !== 'published',
             'type'        => 'article',
-            'schema'      => [
-                '@context'      => 'https://schema.org',
+            'schema'      => ['@context' => 'https://schema.org', '@graph' => array_values(array_filter([[
                 '@type'         => 'BlogPosting',
                 'headline'      => $post['title'],
                 'description'   => $post['excerpt'],
@@ -190,7 +206,9 @@ function site_post(string $slug): void
                 ],
                 'image'         => absolute_url($image ?: (string) setting('og_image')),
                 'mainEntityOfPage' => absolute_url('/blog/' . $post['slug']),
-            ],
+            ], ['@type' => 'BreadcrumbList', 'itemListElement' => $items],
+                $faq ? ['@type' => 'FAQPage', 'mainEntity' => $faq] : null,
+            ]))],
         ]),
     ]);
 }

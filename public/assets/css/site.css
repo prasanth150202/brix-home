@@ -710,7 +710,7 @@ p { margin: 0; }
 .article-byline { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 26px; color: var(--fg-3); font-size: 14px; }
 .article-sheet { padding: 64px 0 48px; }
 .article-cover { max-width: 1040px; margin-bottom: 48px; }
-.article-cover img { width: 100%; border-radius: var(--radius-lg); }
+.article-cover img { width: 100%; height: auto; border-radius: var(--radius-lg); }
 .article-body { padding-bottom: 32px; }
 .article-tags { justify-content: flex-start; margin: 8px 0 28px; }
 .share-row { display: flex; align-items: center; gap: 10px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--fg-3); font-size: 14px; }
@@ -747,7 +747,9 @@ p { margin: 0; }
 .prose pre { padding: 18px 20px; border-radius: var(--radius-sm); background: var(--black); color: #FAFAFA; overflow-x: auto; }
 .prose pre code { padding: 0; background: none; color: inherit; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
-.prose th, .prose td { border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent); padding: 10px 12px; text-align: left; }
+/* Blog tables: full width and centred. Narrow screens keep the sideways scroll above. */
+@media (min-width: 640px) { .prose table { display: table; } }
+.prose th, .prose td { border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent); padding: 10px 12px; text-align: center; vertical-align: middle; }
 .prose th { color: var(--fg); background: var(--surface); }
 .prose iframe { max-width: 100%; border-radius: var(--radius); }
 

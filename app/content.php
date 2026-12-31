@@ -275,3 +275,81 @@ function page_meta(array $meta = []): array
         'schema'      => $meta['schema'] ?? null,
     ];
 }
+
+/* ---------- Blog post SEO helpers ---------- */
+
+/** ' width="…" height="…"' for a local media file, or '' when the size can't be read. */
+function image_size_attrs(string $path): string
+{
+    $path = (string) parse_url($path, PHP_URL_PATH);
+    $at = strpos($path, 'uploads/');
+    if ($at === false || str_contains($path, '..')) {
+        return '';
+    }
+    $file = BASE_PATH . '/public/' . substr($path, $at);
+    $size = is_file($file) ? @getimagesize($file) : false;
+    return $size ? ' width="' . $size[0] . '" height="' . $size[1] . '"' : '';
+}
+
+/** Adds sizes and lazy loading to the images inside an article, without changing what is stored. */
+function article_images(string $html): string
+{
+    return (string) preg_replace_callback('/<img\b([^>]*?)\s*\/?>/i', static function (array $m): string {
+        $attrs = $m[1];
+        if (!preg_match('/\b(width|height)\s*=/i', $attrs) && preg_match('/\bsrc\s*=\s*"(\/[^"\/][^"]*|uploads\/[^"]*)"/i', $attrs, $src)) {
+            $attrs .= image_size_attrs($src[1]);
+        }
+        if (!preg_match('/\bloading\s*=/i', $attrs)) {
+            $attrs .= ' loading="lazy" decoding="async"';
+        }
+        return '<img' . $attrs . '>';
+    }, $html);
+}
+
+/** Question and answer pairs under an article's "Frequently Asked Questions" (or "FAQ") heading. */
+function article_faq(string $html): array
+{
+    if (!preg_match('/<h2[^>]*>\s*(?:Frequently Asked Questions|FAQs?)\s*<\/h2>(.*?)(?=<h2\b|$)/is', $html, $section)) {
+        return [];
+    }
+    preg_match_all('/<h3[^>]*>(.*?)<\/h3>(.*?)(?=<h3\b|$)/is', $section[1], $pairs, PREG_SET_ORDER);
+    $faq = [];
+    foreach ($pairs as $pair) {
+        // Only paragraphs and lists: a button box after the last answer is not part of it.
+        preg_match('/^(?:\s*<(p|ul|ol)\b[^>]*>.*?<\/\1>)+/is', $pair[2], $body);
+        $question = plain_text($pair[1]);
+        $answer = plain_text($body[0] ?? '');
+        if ($question !== '' && $answer !== '') {
+            $faq[] = ['@type' => 'Question', 'name' => $question, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer]];
+        }
+    }
+    return $faq;
+}
+
+/** A smaller WebP copy of an uploaded picture for cards. Falls back to the original if it can't be made. */
+function card_image(string $path): string
+{
+    if (!preg_match('#^uploads/[^.]+\.(png|jpe?g)$#i', $path) || !function_exists('imagewebp')) {
+        return $path;
+    }
+    $small = preg_replace('/\.(png|jpe?g)$/i', '-720.webp', $path);
+    $from = BASE_PATH . '/public/' . $path;
+    $to = BASE_PATH . '/public/' . $small;
+    if (is_file($to)) {
+        return $small;
+    }
+    if (!is_file($from) || !is_writable(dirname($to))) {
+        return $path;
+    }
+    $image = @imagecreatefromstring((string) file_get_contents($from));
+    if (!$image) {
+        return $path;
+    }
+    imagepalettetotruecolor($image);
+    if (imagesx($image) > 720) {
+        $image = imagescale($image, 720) ?: $image;
+    }
+    imagealphablending($image, false);
+    imagesavealpha($image, true);
+    return @imagewebp($image, $to, 82) ? $small : $path;
+}

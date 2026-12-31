@@ -32,12 +32,12 @@ $askQuestion = 'I just read "' . $post['title'] . '". How do I apply this to my 
     <div class="article-sheet">
       <?php if ($post['featured_image']): ?>
       <div class="container article-cover">
-        <img src="<?= e(media_url($post['featured_image'])) ?>" alt="<?= e($post['featured_image_alt'] ?: '') ?>">
+        <img src="<?= e(media_url($post['featured_image'])) ?>" alt="<?= e($post['featured_image_alt'] ?: '') ?>"<?= image_size_attrs((string) $post['featured_image']) ?> fetchpriority="high">
       </div>
       <?php endif; ?>
 
       <div class="container narrow">
-        <div class="prose article-body"><?= $post['content'] ?></div>
+        <div class="prose article-body"><?= article_images((string) $post['content']) ?></div>
 
         <?php if ($tags): ?>
         <div class="chip-row article-tags">
