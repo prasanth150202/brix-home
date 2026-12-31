@@ -374,8 +374,8 @@
 
   // ---------- Blog AOV calculator card ----------
   (function () {
-    var card = 197609'#aovCard');
-    var body = 197609'.article-body');
+    var card = $('#aovCard');
+    var body = $('.article-body');
     if (!card || !body) return;
     var key = 'brixAovCardClosed';
     try {
@@ -395,8 +395,8 @@
       push('brix_aov_card_view');
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    197609'a', card).addEventListener('click', function () { push('brix_aov_card_click'); });
-    197609'.aov-card-close', card).addEventListener('click', function () {
+    $('a', card).addEventListener('click', function () { push('brix_aov_card_click'); });
+    $('.aov-card-close', card).addEventListener('click', function () {
       card.hidden = true;
       push('brix_aov_card_close');
       try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
